@@ -18,11 +18,13 @@ A Stack is a small JSON file that describes an AI setup. It tells you which mode
 
 ## Explore three setups
 
+Select a name to open the setup in LATΞNT. Choose JSON to read the file on GitHub, or open any example in [Lens](https://github.com/OpenLatentLab/stacks/raw/refs/heads/main/lens.html) without signing in.
+
 | Stack | Model | What changes |
 | --- | --- | --- |
-| [Clear Copy](examples/clear-copy.json) | Chat | Two editing tools and up to 1,024 tokens for a rewrite |
-| [Release Desk](examples/release-desk.json) | Pocket | Six tools for reviewing a short announcement, including numbers and links |
-| [Decision Room](examples/decision-room.json) | Think | A second opinion and a plan, with space for 4,096 tokens |
+| [Clear Copy](https://openlatent.net/app/#starter=editor) · [JSON](examples/clear-copy.json) | Chat | Two editing tools and up to 1,024 tokens for a rewrite |
+| [Release Desk](https://openlatent.net/app/#starter=launch) · [JSON](examples/release-desk.json) | Pocket | Six tools for reviewing a short announcement, including numbers and links |
+| [Decision Room](https://openlatent.net/app/#starter=decision) · [JSON](examples/decision-room.json) | Think | A second opinion and a plan, with space for 4,096 tokens |
 
 The examples use built-in IDs. They contain no personal instructions, notes, access grants or model weights.
 
@@ -76,4 +78,5 @@ console.log(compareStacks(first, second))
 
 See [the format guide](docs/format.md) for the field limits and [the tests](test/reader.test.mjs) for edge cases. If you report a problem, use a small invented example. Keep personal exports, share links and model files private.
 
-[**LATΞNT**](https://openlatent.net/)　·　[Stack workspace](https://openlatent.net/app/#stacks)　·　[Docs](https://openlatent.net/app/#docs)
+[**LATΞNT**](https://openlatent.net/)　·　[Stack workspace](https://openlatent.net/app/#stacks)　·　[Docs](https://openlatent.net/app/#docs)　·　[Updates](https://github.com/OpenLatentLab/latent/blob/main/CHANGELOG.md)　·　[Report privately](SECURITY.md)
+
