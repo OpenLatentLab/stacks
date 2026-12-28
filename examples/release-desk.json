@@ -1,0 +1,40 @@
+{
+  "format": "latent-stack/1",
+  "name": "Release Desk",
+  "base": {
+    "id": "Pocket",
+    "sha256": "411e0f945a5d57c63f33bcb5bfa4d5c2711d1ce28cb7635201ac0c311a7dfdf0"
+  },
+  "agent": "launch",
+  "temperature": 0.3,
+  "limit": 512,
+  "job": "",
+  "mods": [
+    {
+      "id": "sources",
+      "version": 1
+    },
+    {
+      "id": "numbers",
+      "version": 1
+    },
+    {
+      "id": "links",
+      "version": 1
+    },
+    {
+      "id": "trim",
+      "version": 1
+    },
+    {
+      "id": "plain",
+      "version": 1
+    },
+    {
+      "id": "queue",
+      "version": 1
+    }
+  ],
+  "custom": [],
+  "grants": []
+}

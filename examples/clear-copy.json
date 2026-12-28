@@ -1,0 +1,24 @@
+{
+  "format": "latent-stack/1",
+  "name": "Clear Copy",
+  "base": {
+    "id": "Chat",
+    "sha256": "decc9b2e1884bbbf85b3ae635b0f453d016bef1ddf1e905c4f7cda2a2a4b3e14"
+  },
+  "agent": "chat",
+  "temperature": 0.3,
+  "limit": 1024,
+  "job": "",
+  "mods": [
+    {
+      "id": "plain",
+      "version": 1
+    },
+    {
+      "id": "editor",
+      "version": 1
+    }
+  ],
+  "custom": [],
+  "grants": []
+}

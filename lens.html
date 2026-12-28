@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aOmao0nbtlFsvXj/BljXwzD6QtDdTCtQy+WrBiXn8X8='; style-src 'sha256-xLLOIDppDuLUzZNMxDxy5Y5vUzPo5hZlbldJsa0HpZI='; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lens · LATENT Stacks</title>
+<style>:root{color-scheme:dark;--line:#d4e5ff26;--text:#f5f7ff;--sub:#bac4da;--frost:#a7d6ff;--gold:#fec29f;font:16px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;letter-spacing:-.016em;color:var(--text);background:#090d17}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse 56% 520px at 77% 210px,#263975 0%,#161f3cd6 41%,transparent 95%),radial-gradient(ellipse 35% 40% at -5% 94%,#48344554,transparent 97%);padding:0 clamp(18px,6vw,130px)}
+main,header{max-width:1160px;margin:auto}
+header,.identity,.privacy,.actions,.section-label,.status,.detail-head{display:flex;align-items:center;gap:12px}
+header,.section-label,.detail-head{justify-content:space-between}
+header{height:clamp(76px,9.5vw,106px);border-bottom:1px solid var(--line)}
+.identity>svg{width:clamp(102px,14vw,157px)}
+.identity span{border-left:1px solid #f5f7ff52;padding-left:17px;margin-left:5px;color:#d2ddf5;font-size:20px;font-weight:480;letter-spacing:-.035em}
+.privacy{font-size:14px;color:#d8e4fa;gap:8px}
+.privacy svg,button svg,.go{width:19px;height:19px;flex-shrink:0;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.intro{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;min-height:clamp(380px,35vw,480px);padding:32px 0 24px}
+h1,h2,h3,p,dl,dd{margin:0}
+h1{font-weight:490;line-height:1.01;font-size:clamp(54px,7.4vw,102px);letter-spacing:-.08em;margin:13px 0 22px}
+.kicker,.micro{font:500 12px/1.5 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.intro p:not(.kicker){color:#cad4eb;font-size:clamp(16px,1.6vw,20px);max-width:475px;line-height:1.48;letter-spacing:-.02em}
+.art{width:100%;margin-bottom:-6%;position:relative;pointer-events:none}
+.art svg{display:block;width:100%;max-height:421px;overflow:visible;filter:drop-shadow(1px 12px 15px #03092556)}
+.art:before,.art:after{content:'';position:absolute;display:block;top:44%;left:-6%;height:21%;width:111%;border:1px solid #bed8ff36;border-radius:100%;transform:rotate(-18deg);mask-image:linear-gradient(94deg,black,transparent 24% 78%,black)}
+.art:after{transform:rotate(-21deg);opacity:.34}
+.actions{margin-top:26px;flex-wrap:wrap}
+button,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:#e1eaff0a;border:1px solid #ccdcff38;border-radius:100px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 23px;line-height:1.3;min-height:48px;font-weight:490;cursor:pointer}
+.primary{color:#071028;background:linear-gradient(168deg,white,#d8eaff 73%,#e4ddff);box-shadow:inset 0 -1px 2px #88aadc99,0 6px 18px #0003}
+button:hover{border-color:#cfdeff99;filter:brightness(1.14)}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid #a1dcff;outline-offset:4px}
+button:active{transform:scale(.981)}
+.small{font-size:14px;padding:10px 16px;min-height:44px}
+h2,h3{font-size:clamp(23px,2.3vw,29px);letter-spacing:-.043em;font-weight:500;line-height:1.22}
+.section-label span,footer,.weak{font-size:14px;color:var(--sub)}
+.section-label{margin:22px 0 18px}
+#cards,#columns{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.card,.panel,#editor,#changes,.warning{border:1px solid var(--line);border-radius:25px;background:linear-gradient(144deg,#e4efff10,#94a8ea05),#111725ae;box-shadow:inset 0 1px #edfbff0d,0 12px 35px -18px #03081c22}
+.card{display:grid;align-content:start;position:relative;text-align:left;justify-items:start;justify-content:start;gap:8px;padding:25px;min-height:178px}
+.card:hover{background:linear-gradient(156deg,#d3e8ff18,transparent),#141d30}
+.go{position:absolute;right:22px;top:24px;opacity:.72}
+.orb{display:block;width:39px;height:39px;flex-shrink:0;background:radial-gradient(at 32% 12%,#fff,transparent 39%),linear-gradient(145deg,#b5dbff 20%,#676daa 52%,#bbf5ff 82%);border-radius:50%;box-shadow:inset 1px 2px 3px #ffffff80,inset -2px -3px 6px #17234235,0 6px 18px #aaccff2b}
+[data-model=Think] .orb{background:radial-gradient(at 32% 12%,white,transparent 39%),linear-gradient(145deg,#fce2bc 20%,#925c5e 52%,#fff2ac 82%)}
+[data-model=Chat] .orb{background:radial-gradient(at 32% 12%,white,transparent 39%),linear-gradient(145deg,#d1bff2 26%,#7471ae 54%,#f9dae3 82%)}
+.card strong{font-size:23px;letter-spacing:-.035em;font-weight:490;margin-top:9px}
+.card span:last-child{font-size:15px;color:#bbc9e0}
+#columns{grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr))}
+.panel,#editor{padding:clamp(17px,2.6vw,30px);min-width:0}
+.panel{position:relative;overflow-wrap:anywhere}
+.panel h3{margin:15px 0}
+.status{gap:9px;font-size:14px;color:#a0e4d9}
+.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.caution{color:var(--gold)}
+dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+dt{color:var(--sub)}
+dd{text-align:right}
+details{padding:13px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;color:var(--frost)}
+code{font:13px/1.6 ui-monospace,monospace;display:block;overflow-wrap:anywhere;color:#e1ecff}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+details p,details code,details dl{margin-top:10px}
+#changes,.warning{padding:17px 20px;margin:16px 0;color:#d5e8ff}
+.warning{background:#391f27;color:#ffd4bb}
+#changes p{margin-top:4px}
+#entry{display:block;width:100%;margin-top:14px;padding:14px;min-height:80px;border:1px solid var(--line);border-radius:14px;background:#0b101c;resize:vertical}
+#editor{margin:18px 0}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:23px 0 36px;line-height:1.6}
+body.has-file .intro{padding:25px 0;min-height:0;display:flex;gap:20px;justify-content:space-between}
+.has-file .intro>div:first-child{flex:1}
+.has-file .intro h1{font-size:clamp(34px,5vw,54px);margin:5px 0 8px;letter-spacing:-.055em}
+.has-file .intro p:not(.kicker){display:none}
+.has-file .actions{margin-top:16px}
+.has-file .art{width:clamp(114px,23%,231px);margin:0}
+.has-file #examples{margin-top:38px}
+@media(prefers-reduced-motion:no-preference){
+ .slice-high{animation:lift 6s ease-in-out infinite}
+ .slice-low{animation:lift 6s ease-in-out -3s infinite}
+ button{transition:transform .23s ease,background-color .23s ease,border-color .23s ease}
+ .card:hover{transform:translateY(-3px)}
+ @keyframes lift{0%,100%{translate:0 0}50%{translate:0 -11px}}
+}
+@media(max-width:810px){
+ .intro{grid-template-columns:1.18fr .82fr;min-height:340px}
+ .intro .actions{gap:8px}
+ .actions button{font-size:15px;padding:12px 15px}
+ .card{padding:19px}
+ .card strong{font-size:20px}
+ .card span:last-child{font-size:14px}
+}
+@media(max-width:695px){
+ .intro{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;padding:5px 0 15px}
+ .art{width:100%;margin-bottom:-10px}
+ .art svg{max-height:235px}
+ .has-file .art{display:none}
+ .has-file .intro{align-items:stretch}
+ #cards{grid-template-columns:1fr;gap:10px}
+ .card{grid-template-columns:42px 1fr;align-items:center;gap:3px 10px;min-height:auto;padding:19px 14px}
+ .card .orb{grid-row:1/3}
+ .card strong{margin-top:0}
+ .card .go{top:calc(50% - 9px);right:16px}
+ .section-label span{display:none}
+ .privacy{font-size:12px}
+ .identity span{font-size:17px;padding-left:11px;margin-left:0}
+ .identity svg{width:90px}
+ .intro h1{margin:6px 0 15px;font-size:clamp(46px,12.5vw,66px)}
+ .actions{margin-top:19px}
+ header{height:68px}
+}
+@media(max-width:370px){.actions button{font-size:14px;padding:10px}.privacy{gap:4px}.identity svg{width:78px}}
+
+#heading{scroll-margin-top:24px}ul.warning{padding-left:38px}.panel .micro{letter-spacing:.05em}.panel .detail-head{flex-wrap:wrap}dd{max-width:74%}
+</style>
+</head>
+<body>
+<header><div class="identity"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 697 58" fill="#ffffff" fill-rule="evenodd" role="img" aria-label="LATENT"><title>LATENT</title><path d="M0 0H7.6V51H39.5V58H0Z"/><path d="M115 58L141.25 0H149.75L176 58H167.6L160.7 42.25H130.3L123.4 58ZM133.1 35.75H157.9L145.5 7.35Z"/><path transform="translate(250 0)" d="M0 0H48V7H27.8V58H20.2V7H0Z"/><path transform="translate(361.7 0) scale(1.870967742)" d="M10 0h32l-3.1 7H7zM6 12h32l-3 7H3zM3 24h32l-3 7H0z"/><path d="M514 58V0H521.1L555.5 44.3V0H563V58H556.1L521.5 13.6V58Z"/><path transform="translate(649 0)" d="M0 0H48V7H27.8V58H20.2V7H0Z"/></svg>
+<span>Lens</span></div>
+<div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>On this device</div>
+</header>
+<main>
+<section class="intro">
+<div><p class="kicker">Stack inspector</p><h1>Look inside.</h1>
+<p>See which model, instructions and settings a Stack uses. Compare two before you choose.</p>
+<div class="actions"><button class="primary" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v1M2 19l3-8h17l-3 8a2 2 0 0 1-2 1H4q-2 0-2-1Z"/></svg>Open Stack</button>
+<button id="paste">Paste JSON or link</button>
+<input id="file" type="file" accept="application/json,.json" hidden></div>
+</div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 500 430" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>A silver mark suspended above three sheets of optical glass</title>
+<defs>
+ <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="49" y1="100" x2="451" y2="100">
+  <stop stop-color="#fff"/><stop offset=".02" stop-color="#5c6994"/><stop offset=".04" stop-color="#bbddff"/><stop offset=".25" stop-color="#4d5f9a"/><stop offset=".44" stop-color="#a5b2fe"/><stop offset=".473" stop-color="#fddbc2"/><stop offset=".49" stop-color="#fff"/><stop offset=".51" stop-color="#7ca6d7"/><stop offset=".56" stop-color="#354c80"/><stop offset=".83" stop-color="#6d80be"/><stop offset=".96" stop-color="#c3c3ef"/><stop offset=".98" stop-color="#717ca7"/><stop offset="1" stop-color="#ffd8be"/>
+ </linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2=".95" y2=".84">
+  <stop stop-color="#fff"/><stop offset=".16" stop-color="#9ed9fa"/><stop offset=".34" stop-color="#799ee4" stop-opacity=".38"/><stop offset=".48" stop-color="#415b97" stop-opacity=".42"/><stop offset=".62" stop-color="#0d1432" stop-opacity=".78"/><stop offset=".76" stop-color="#7c6fa2" stop-opacity=".46"/><stop offset=".92" stop-color="#f79d8a" stop-opacity=".87"/><stop offset="1" stop-color="#fff"/>
+ </linearGradient>
+ <linearGradient id="pearl" x1=".2" y1=".1" x2=".92" y2=".77">
+  <stop stop-color="#7fa0e6"/><stop offset=".18" stop-color="#fff"/><stop offset=".4" stop-color="#acd6ff"/><stop offset=".55" stop-color="white"/><stop offset=".86" stop-color="#ffc7ae"/><stop offset="1" stop-color="#b2cdff"/>
+ </linearGradient>
+ <radialGradient id="mist">
+  <stop stop-color="#faf1ff"/><stop offset=".19" stop-color="#9fdbff" stop-opacity=".82"/><stop offset=".51" stop-color="#8a8cff" stop-opacity=".25"/><stop offset="1" stop-color="#8153fc" stop-opacity="0"/>
+ </radialGradient>
+ <path id="face" d="M236 12Q250 6 264 12L439 90Q462 100 439 110L264 188Q250 194 236 188L61 110Q38 100 61 90Z"/>
+ <g id="plate">
+  <path d="M49.5 100V111Q49.5 117 61 122L236 200Q250 206 264 200L439 122Q450.5 117 450.5 111V100L249 140Z" fill="url(#edge)" stroke="url(#pearl)" stroke-width="1.1"/>
+  <use xlink:href="#face" fill="url(#glass)" stroke="url(#pearl)" stroke-width="2.3"/>
+  <use xlink:href="#face" transform="translate(8 3) scale(.968 .97)" stroke="url(#pearl)" opacity=".42"/>
+  <path d="M51 108L235 190Q250 197 265 190L449 108" stroke="white" opacity=".5" stroke-width=".8"/>
+  <path d="M75 118L230 187" stroke="white" stroke-width="1.2"/>
+ </g>
+ <g id="gleam">
+  <circle r="42" fill="url(#mist)"/>
+  <path fill="white" d="M-40 0C0-1-1 1 0-22C1 1 0-1 40 0C0 1 1-1 0 22C-1-1 0 1-40 0Z"/>
+ </g>
+</defs>
+<ellipse cx="250" cy="380" rx="192" ry="27" fill="url(#mist)" opacity=".33"/>
+<ellipse cx="250" cy="244" rx="249" ry="178" fill="url(#mist)" opacity=".44"/>
+<g class="slice slice-low" transform="translate(0 157)">
+ <use xlink:href="#plate"/>
+ <use xlink:href="#face" fill="#4c62cb" opacity=".24"/>
+</g>
+<g class="slice slice-mid" transform="translate(0 89)">
+ <use xlink:href="#plate"/>
+ <ellipse cx="250" cy="100" rx="165" ry="65" fill="url(#mist)" opacity=".7"/>
+ <use xlink:href="#gleam" x="440" y="111"/>
+</g>
+<g class="slice slice-high" transform="translate(0 21)">
+ <use xlink:href="#plate"/>
+ <ellipse cx="250" cy="102" rx="130" ry="54" fill="url(#mist)" opacity=".4"/>
+ <g transform="matrix(2.25 1 -2.25 1 240 62)">
+  <path d="M10 0h32l-3.1 7H7zM6 12h32l-3 7H3zM3 24h32l-3 7H0z" fill="#122154" transform="translate(1.6 1.6)"/>
+  <path d="M10 0h32l-3.1 7H7zM6 12h32l-3 7H3zM3 24h32l-3 7H0z" fill="url(#pearl)" stroke="white" stroke-width=".25"/>
+ </g>
+ <use xlink:href="#gleam" x="83" y="80"/>
+</g>
+</svg>
+</div>
+</section>
+<div id="editor" hidden>
+  <label for="entry">Paste a Stack file or share link</label>
+  <textarea id="entry" maxlength="60001" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" rows="4"></textarea>
+  <div class="actions"><button class="primary" id="read">Inspect</button><button id="cancel">Cancel</button></div>
+</div>
+<div class="warning" role="alert" id="error" hidden></div>
+<section id="examples"><div class="section-label"><h2>Try an example</h2><span>Included in Lens</span></div>
+<div id="cards"></div></section>
+<section id="reports" hidden>
+<div class="section-label"><h2 id="heading" tabindex="-1">Inspection</h2><button class="small" id="clear">Clear all</button></div>
+<div id="changes" hidden></div><div id="columns"></div>
+</section>
+<footer>Lens reads the file in this tab. It does not run a model, follow links or upload your data. Check instructions before using them in a chat.</footer>
+</main>
+<script>(() => {
+'use strict'
+// Public identifiers and fingerprints for compatibility checks. No model files.
+const models = Object.freeze({
+  "Pocket": "411e0f945a5d57c63f33bcb5bfa4d5c2711d1ce28cb7635201ac0c311a7dfdf0",
+  "Chat": "decc9b2e1884bbbf85b3ae635b0f453d016bef1ddf1e905c4f7cda2a2a4b3e14",
+  "Think": "1f4fc7260a536f3fbbb9bf23fe85f6fe7e544b7a858bedb6fc7f7000e7622b81",
+  "Roam": "0caea143a0a77ed5ddce4221e2de6d09802fe788ec6647052108eae297cc15e6",
+  "Roam 7.96 GB": "e276c981177ad76c800ffddeb91430a5aee8c89acc20f1d4f6dbbc203316d9d6",
+  "Roam 8.70 GB": "851d622f3d1d3571a660aa7f5afbc9f49846fa2ca2319f65d66f9e3f9563ea12",
+  "Roam 8.71 GB": "205230d283b27562125ea803718f3a6ecc609b5d12573546ca17a1153f750717",
+  "Roam 9.13 GB": "2c16b7343b44afd42c0c2d32d628ad08f352c83e6dc27dda60decccb6ba3a737",
+  "Roam 9.80 GB": "3a54d089720938448777a44ae8a9dd546b64bc7d2b90558e26facf34ca613b86",
+  "Roam 9.85 GB": "f1dd056f021fe6d74ecbfc1b24e27e4bc7d48213cb9dc6bbc40565bc11d188c6",
+  "Roam 10.65 GB": "4f6695bf45e374ca2115ba8c8c2989314474f6d72f16bd2af273a53f2ddf69f8",
+  "Roam 10.69 GB": "0b4dd0dbfdd5fdc981aaeb5e4248f427b94a9496b17a3e266b0e3fa7399ba6e9",
+  "Roam 11.14 GB": "ea4ebcef8c4090f1680733495f98aff51dd2eb3728f2d6b9b34c7a1b1d3e81d9",
+  "Roam 12.52 GB": "941fd0ab6ac8eb3ba01f5be1a962608163010f981213f29bc9c7e9c0c834f388",
+  "Roam 13.68 GB": "f0683380ee9dc1b22fcf3d70b9a684ca9561c5fb3e3440a64996e3e09ac20ef3",
+  "Roam 15.22 GB": "be1dfc821e7e89b16e372dff19dd22302385d3dde77ecf9c0e4290695734f9c7",
+  "Roam 16.94 GB": "8550cacbb313e343263de526873a3b2300da712b92e7600be4e3b1301c7381a3",
+  "Roam 19.81 GB": "5a2784cd68d257d42f2507a78ca6da02e13106ccd9dd054e3f64fc8d730878a1",
+  "Roam 22.87 GB": "090ef24490baf0a13ce916e9e9f0144fe0bd451981b9f0e3cb3a27e76b498ef4",
+  "Roam 29.61 GB": "804a11de4dda3d941ff43a3e3fb279288d0d5cf27a92a1e0624ec807b3dd20d7"
+})
+
+const agents = Object.freeze({
+  "chat": "Chat",
+  "launch": "Launch Desk",
+  "reader": "Research Desk",
+  "critic": "Second Opinion",
+  "custom": "Custom agent"
+})
+
+const mods = Object.freeze({
+  "voice": "My Voice",
+  "sources": "Use my notes",
+  "numbers": "Check numbers",
+  "links": "Link check",
+  "second": "Second Opinion",
+  "trim": "Short post",
+  "split": "Thread",
+  "plain": "Plain English",
+  "steps": "Action plan",
+  "editor": "Copy editor",
+  "queue": "Review queue",
+  "ideas": "Creative Director",
+  "shadow": "Shadow Send",
+  "blind": "Blind Proof",
+  "pool": "Null Pool",
+  "blackout": "Blackout",
+  "drop": "Dead Drop",
+  "wire": "Wiretap",
+  "fork": "Split Mind",
+  "ghost": "Ghost Mode",
+  "overdrive": "Overdrive",
+  "raw": "Zero PR",
+  "file": "Black File",
+  "terminal": "Dead Terminal",
+  "mask": "Villain POV",
+  "forkworld": "Reality Shift",
+  "subtext": "Read Between",
+  "hotseat": "Hot Seat",
+  "glitch": "Glitch",
+  "seed": "Seed Lock",
+  "chainpulse": "Chain Pulse",
+  "walletlens": "Wallet Lens",
+  "txreceipt": "Receipt Check",
+  "watchfive": "Watchlist",
+  "balancefloor": "Balance Check",
+  "readout": "Save Results",
+  "sizing": "Position Size",
+  "friction": "Fee Lens",
+  "ladder": "Exit Ladder",
+  "gaptest": "Gap Test",
+  "paperbook": "Paper Book",
+  "debrief": "Trade Debrief",
+  "evidence": "Compound Library",
+  "claimcheck": "Claim Check",
+  "trialfinder": "Trial Finder",
+  "labelcheck": "Label Check",
+  "dosecheck": "Dose Check",
+  "privatelog": "Private Log",
+  "changes": "What Changed?",
+  "pharmacist": "Pharmacist Prep",
+  "visitbrief": "Visit Brief"
+})
+
+const networks = Object.freeze([
+  "choose",
+  "evm",
+  "other",
+  "arbitrum",
+  "avalanche",
+  "bnb",
+  "base",
+  "btc",
+  "ethereum",
+  "hyperevm",
+  "optimism",
+  "polygon",
+  "robinhood",
+  "stellar",
+  "base-test",
+  "btc-test",
+  "sepolia",
+  "robinhood-test",
+  "stellar-test"
+])
+
+// A small, read-only reader for LATENT Stack exports. Input stays in memory.
+
+
+const fileLimit = 60_000
+const encoder = new TextEncoder()
+const tag = 'https://openlatent.net/app/#stack='
+const dapp = new Set(['chainpulse', 'walletlens', 'txreceipt', 'watchfive', 'balancefloor', 'readout'])
+const pairs = { numbers: 'sources', links: 'sources', balancefloor: 'walletlens', watchfive: 'walletlens' }
+
+function requireField(ok, message) {
+  if (!ok) throw new Error(message)
+}
+
+function object(value, names, field) {
+  requireField(value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.keys(value).length === names.length && names.every(key => Object.hasOwn(value, key)),
+    'Check the fields in ' + field + '.')
+}
+
+function validText(s, size, multiline = false, optional = false) {
+  return typeof s === 'string' && s.length <= size && (optional || s.trim() !== '') &&
+    !/[\u0000-\u0008\u000b-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(s) &&
+    (multiline || !/[\r\n\t]/.test(s))
+}
+
+// JSON.parse resolves duplicate keys silently. Do a second, string-aware pass
+// after syntax validation so two readers cannot disagree over which value won.
+function checkKeys(text) {
+  const frames = []
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (c === '{' || c === '[') {
+      requireField(frames.length < 8, 'This JSON is too deeply nested for a Stack.')
+      frames.push(new Set())
+    } else if (c === '}' || c === ']') frames.pop()
+    else if (c === '"') {
+      const start = i++
+      for (; text[i] !== '"'; i++) if (text[i] === '\\') i++
+      let k = i + 1
+      while (k < text.length && /\s/.test(text[k])) k++
+      if (text[k] !== ':') continue
+      const key = JSON.parse(text.slice(start, i + 1))
+      const seen = frames.at(-1)
+      requireField(!seen.has(key), 'A field appears twice in one object.')
+      seen.add(key)
+    }
+  }
+}
+
+function decodeUTF8(bytes) {
+  requireField(bytes instanceof Uint8Array && bytes.byteLength <= fileLimit, 'Choose a file up to 60,000 bytes.')
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+  } catch {
+    throw new Error('Use a UTF-8 text file.')
+  }
+}
+
+function unpack(input) {
+  requireField(typeof input === 'string' && input.length <= fileLimit &&
+    encoder.encode(input).length <= fileLimit, 'Use Stack JSON or a share link up to 60,000 bytes.')
+  let text = input.trim()
+  if (text.startsWith(tag) || text.startsWith('#stack=')) {
+    const part = text.slice(text.startsWith(tag) ? tag.length : 7)
+    requireField(/^[a-zA-Z0-9_-]{1,5400}$/.test(part) && part.length % 4 !== 1, 'Check the Stack link.')
+    const raw = atob(part.replaceAll('-', '+').replaceAll('_', '/'))
+    requireField(btoa(raw).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '') === part, 'Check the Stack link.')
+    requireField(raw.length <= 4000, 'Use a Stack file for more than 4,000 bytes.')
+    text = decodeUTF8(Uint8Array.from(raw, ch => ch.charCodeAt(0)))
+  }
+  let entry
+  try {
+    entry = JSON.parse(text)
+  } catch {
+    throw new Error('Choose Stack JSON or a complete openlatent.net Stack link.')
+  }
+  checkKeys(text)
+  return entry
+}
+
+function projectFields(p) {
+  const limits = { title: 48, description: 120, customName: 32 }
+  const fields = { symbol: /^[a-zA-Z0-9]{0,10}$/, chainId: /^\d{0,18}$/, precision: /^\d{0,2}$/,
+    threshold: /^\d{0,18}(?:\.\d{0,24})?$/ }
+  object(p, ['tone', 'chain', ...Object.keys(limits), ...Object.keys(fields)], 'project')
+  requireField(Object.values(p).every(value => typeof value === 'string' &&
+    !/[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(value)), 'Invalid project text.')
+  for (const [key, limit] of Object.entries(limits))
+    requireField(p[key].length <= limit, 'Check project.' + key + '.')
+  for (const [key, pattern] of Object.entries(fields))
+    requireField(pattern.test(p[key]), 'Check project.' + key + '.')
+  requireField(['ice', 'pearl', 'night'].includes(p.tone), 'Unknown project tone.')
+}
+
+// Version 1 creator identifiers are bound to the trimmed fields in this order.
+async function creatorId(entry) {
+  const bytes = encoder.encode(JSON.stringify({
+    name: entry.name.trim(), prompt: entry.prompt.trim(), source: entry.source.trim()
+  }))
+  requireField(globalThis.crypto?.subtle, 'Creator IDs need Web Crypto. Open Lens locally or use Node.js 22+.')
+  const digest = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', bytes))
+  return 'custom-' + Array.from(digest.subarray(0, 16), n => n.toString(16).padStart(2, '0')).join('')
+}
+
+/**
+ * Throws for malformed input. A well-formed file can still have compatibility issues.
+ * Keep the returned stack private. It contains any included instructions in plain text.
+ */
+async function readStack(input) {
+  const stack = unpack(input)
+  const v2 = stack?.format === 'latent-stack/2'
+  requireField(v2 || stack?.format === 'latent-stack/1', 'Expected latent-stack/1 or latent-stack/2.')
+  object(stack, ['format', 'name', 'base', 'agent', 'temperature', 'limit', 'job', 'mods',
+    'custom', 'grants', ...(v2 ? ['project'] : [])], 'the Stack')
+  object(stack.base, ['id', 'sha256'], 'base')
+  requireField(Array.isArray(stack.grants) && !stack.grants.length, 'Permission grants must be empty.')
+  requireField(validText(stack.name, 60), 'Choose a one-line Stack name up to 60 characters.')
+  requireField(validText(stack.base.id, 100) && typeof stack.base.sha256 === 'string' &&
+    /^[a-f0-9]{64}$/.test(stack.base.sha256), 'Check the model ID and its SHA-256 fingerprint.')
+  requireField(validText(stack.agent, 60), 'Check the agent ID.')
+  requireField([0, 0.3, 0.7, 1].includes(stack.temperature), 'Unsupported temperature.')
+  requireField([96, 192, 384, 512, 1024, 4096].includes(stack.limit), 'Unsupported token limit.')
+  requireField(validText(stack.job, 700, true, true), 'Check the job instructions.')
+  requireField(Array.isArray(stack.mods) && stack.mods.length <= Object.keys(mods).length + 12,
+    'Check the Mods list.')
+  requireField(Array.isArray(stack.custom) && stack.custom.length <= 12, 'Use up to 12 creator instructions.')
+  if (v2) projectFields(stack.project)
+
+  const issues = []
+  const { id, sha256 } = stack.base
+  if (!Object.hasOwn(models, id)) issues.push('Model ID absent from this catalog.')
+  else if (models[id] !== sha256) issues.push('Model fingerprint differs from this catalog.')
+  if (!Object.hasOwn(agents, stack.agent)) issues.push('Agent ID absent from this catalog.')
+  if (v2 && !networks.includes(stack.project.chain)) issues.push('Unknown network preset.')
+
+  const referenced = new Set()
+  for (const [index, mod] of stack.mods.entries()) {
+    object(mod, ['id', 'version'], 'mods[' + index + ']')
+    requireField(typeof mod.id === 'string' && /^[a-z0-9_-]{1,80}$/.test(mod.id), 'Invalid Mod ID.')
+    requireField(Number.isSafeInteger(mod.version) && mod.version > 0, 'Invalid Mod version.')
+    requireField(!referenced.has(mod.id), 'A Mod is selected twice.')
+    referenced.add(mod.id)
+    if (mod.version !== 1) issues.push('Unsupported version at mods[' + index + '].')
+    if (!Object.hasOwn(mods, mod.id) && !mod.id.startsWith('custom-'))
+      issues.push('Unknown Mod at mods[' + index + '].')
+    if (dapp.has(mod.id) && !v2) issues.push('A dApp Mod requires a version 2 project.')
+  }
+  for (const [feature, need] of Object.entries(pairs))
+    if (referenced.has(feature) && !referenced.has(need))
+      issues.push(mods[feature] + ' requires ' + mods[need] + '.')
+  if (referenced.has('trim') && referenced.has('split'))
+    issues.push('Short post and Thread cannot be combined.')
+
+  const names = new Set()
+  const creators = new Set()
+  for (const entry of stack.custom) {
+    object(entry, ['name', 'prompt', 'source'], 'a creator instruction')
+    requireField(validText(entry.name, 45) && validText(entry.prompt, 600, true) &&
+      validText(entry.source, 40) && entry.source.trim().toLowerCase() !== 'latent',
+      'Check the creator name, source and instruction.')
+    const name = entry.name.trim().toLowerCase()
+    requireField(!names.has(name), 'Creator names must be unique.')
+    names.add(name)
+    if (Object.values(mods).some(label => label.toLowerCase() === name))
+      issues.push('A creator name overlaps a built-in Mod. Review it in the app.')
+    const key = await creatorId(entry)
+    creators.add(key)
+    if (!referenced.has(key)) issues.push('Creator entry has no matching Mod ID.')
+  }
+  for (const key of referenced)
+    if (key.startsWith('custom-') && !creators.has(key)) issues.push('Missing or changed creator instruction.')
+
+  const privateText = Boolean(stack.job || stack.custom.length)
+  return { stack, issues: [...new Set(issues)], privateText }
+}
+
+// Public summaries deliberately omit file names, free text, URLs and raw user IDs.
+function summary(report) {
+  const { stack, issues, privateText } = report
+  return {
+    format: stack.format,
+    model: Object.hasOwn(models, stack.base.id) ? stack.base.id : null,
+    agent: Object.hasOwn(agents, stack.agent) ? stack.agent : null,
+    mods: stack.mods.length,
+    temperature: stack.temperature,
+    limit: stack.limit,
+    privateText,
+    project: Boolean(stack.project),
+    issues
+  }
+}
+
+// Only return the names of changed fields and counts. Callers can choose what to reveal.
+function compareStacks(left, right) {
+  const before = left.stack, after = right.stack
+  const changed = []
+  for (const key of ['name', 'format', 'agent', 'temperature', 'limit', 'job'])
+    if (before[key] !== after[key]) changed.push(key)
+  for (const key of ['id', 'sha256'])
+    if (before.base[key] !== after.base[key]) changed.push('base.' + key)
+  const keys = new Set([...Object.keys(before.project ?? {}), ...Object.keys(after.project ?? {})])
+  for (const key of keys)
+    if (before.project?.[key] !== after.project?.[key]) changed.push('project.' + key)
+  const versions = x => x.mods.map(m => m.id + '@' + m.version)
+  const oldMods = versions(before), newMods = versions(after)
+  const added = newMods.filter(value => !oldMods.includes(value)).length
+  const removed = oldMods.filter(value => !newMods.includes(value)).length
+  if (added || removed || oldMods.join(',') !== newMods.join(',')) changed.push('mods')
+  const instructions = x => x.custom.map(m => [m.name, m.prompt, m.source])
+  if (JSON.stringify(instructions(before)) !== JSON.stringify(instructions(after))) changed.push('custom')
+  return { changed, added, removed }
+}
+
+const examples = ["{\n  \"format\": \"latent-stack/1\",\n  \"name\": \"Clear Copy\",\n  \"base\": {\n    \"id\": \"Chat\",\n    \"sha256\": \"decc9b2e1884bbbf85b3ae635b0f453d016bef1ddf1e905c4f7cda2a2a4b3e14\"\n  },\n  \"agent\": \"chat\",\n  \"temperature\": 0.3,\n  \"limit\": 1024,\n  \"job\": \"\",\n  \"mods\": [\n    {\n      \"id\": \"plain\",\n      \"version\": 1\n    },\n    {\n      \"id\": \"editor\",\n      \"version\": 1\n    }\n  ],\n  \"custom\": [],\n  \"grants\": []\n}\n","{\n  \"format\": \"latent-stack/1\",\n  \"name\": \"Release Desk\",\n  \"base\": {\n    \"id\": \"Pocket\",\n    \"sha256\": \"411e0f945a5d57c63f33bcb5bfa4d5c2711d1ce28cb7635201ac0c311a7dfdf0\"\n  },\n  \"agent\": \"launch\",\n  \"temperature\": 0.3,\n  \"limit\": 512,\n  \"job\": \"\",\n  \"mods\": [\n    {\n      \"id\": \"sources\",\n      \"version\": 1\n    },\n    {\n      \"id\": \"numbers\",\n      \"version\": 1\n    },\n    {\n      \"id\": \"links\",\n      \"version\": 1\n    },\n    {\n      \"id\": \"trim\",\n      \"version\": 1\n    },\n    {\n      \"id\": \"plain\",\n      \"version\": 1\n    },\n    {\n      \"id\": \"queue\",\n      \"version\": 1\n    }\n  ],\n  \"custom\": [],\n  \"grants\": []\n}\n","{\n  \"format\": \"latent-stack/1\",\n  \"name\": \"Decision Room\",\n  \"base\": {\n    \"id\": \"Think\",\n    \"sha256\": \"1f4fc7260a536f3fbbb9bf23fe85f6fe7e544b7a858bedb6fc7f7000e7622b81\"\n  },\n  \"agent\": \"critic\",\n  \"temperature\": 0.3,\n  \"limit\": 4096,\n  \"job\": \"\",\n  \"mods\": [\n    {\n      \"id\": \"second\",\n      \"version\": 1\n    },\n    {\n      \"id\": \"steps\",\n      \"version\": 1\n    }\n  ],\n  \"custom\": [],\n  \"grants\": []\n}\n"]
+// The build places the reader and three public example strings before this file.
+const get = id => document.getElementById(id)
+const labels = new Map([[0,'Precise'],[0.3,'Focused'],[0.7,'Balanced'],[1,'Inventive']])
+let opened = []
+let operation = 0
+
+function node(kind, text, cls) {
+  const el = document.createElement(kind)
+  if (text != null) el.textContent = text
+  if (cls) el.className = cls
+  return el
+}
+
+function details(label) {
+  const block = node('details')
+  block.append(node('summary', label))
+  return block
+}
+
+function list(entries) {
+  const dl = node('dl')
+  for (const [label, value] of entries) {
+    const row = node('div')
+    row.append(node('dt', label), node('dd', value))
+    dl.append(row)
+  }
+  return dl
+}
+
+function panel(report, position) {
+  const {stack, issues, privateText} = report
+  const result = node('article', null, 'panel')
+  const head = node('div', null, 'detail-head')
+  const badge = node('span', issues.length ? 'Review compatibility' : 'Matches catalog', 'status')
+  if (issues.length) badge.classList.add('caution')
+  head.append(node('span', position + '  /  ' + stack.format, 'micro'), badge)
+  result.append(head, node('h3', stack.name))
+  if (issues.length) {
+    const warnings = node('ul', null, 'warning')
+    for (const warning of issues) warnings.append(node('li', warning))
+    result.append(warnings)
+  }
+  const lookup = (table, key, fallback) => Object.hasOwn(table, key) ? table[key] : fallback
+  const entries = [
+    ['Model', stack.base.id],
+    ['Agent', lookup(agents, stack.agent, stack.agent)],
+    ['Creativity', labels.get(stack.temperature) + ' · ' + stack.temperature],
+    ['Reply limit', stack.limit.toLocaleString('en-US') + ' tokens'],
+    ['Mods', stack.mods.map(m => lookup(mods, m.id, m.id.startsWith('custom-') ? 'Creator Mod' : 'Unknown')).join('  ·  ') || 'None'],
+    ['Permissions', 'None granted'],
+    ['Instructions', privateText ? 'Included' : 'None included']
+  ]
+  result.append(list(entries))
+  if (privateText) {
+    const privateSection = details('Reveal included instructions')
+    privateSection.append(node('p', 'Review these as plain text. A file can contain personal information or misleading instructions.', 'weak'))
+    if (stack.job) privateSection.append(node('h4','Job'), node('pre',stack.job))
+    for (const custom of stack.custom)
+      privateSection.append(node('h4', custom.name + ' · ' + custom.source), node('pre',custom.prompt))
+    result.append(privateSection)
+  }
+  if (stack.project) {
+    const project = details('Project details')
+    project.append(list(Object.entries(stack.project).map(([key,value]) => [key, value || 'Empty'])))
+    result.append(project)
+  }
+  if (stack.mods.length) {
+    const identifiers = details('Mod IDs and versions')
+    identifiers.append(list(stack.mods.map(m => [m.id, 'v' + m.version])))
+    result.append(identifiers)
+  }
+  const fingerprint = details('Model fingerprint')
+  fingerprint.append(node('code', stack.base.sha256), node('p', 'Lens compares the value written in the file with its catalog. It does not read the model itself.', 'weak'))
+  result.append(fingerprint)
+  return result
+}
+
+function draw() {
+  const two = opened.length === 2
+  get('columns').replaceChildren(...opened.map((file, index) => panel(file, index === 0 ? 'A' : 'B')))
+  get('heading').textContent = two ? 'Compare Stacks' : 'Inspection'
+  const diff = get('changes')
+  diff.replaceChildren()
+  diff.hidden = !two
+  if (two) {
+    const { changed, added, removed } = compareStacks(...opened)
+    const pretty = {'base.id':'model', 'base.sha256':'fingerprint', job:'job instructions', custom:'creator instructions', limit:'reply limit',temperature:'creativity',mods:'Mods'}
+    diff.append(node('strong',changed.length ? 'Changed in B' : 'Same settings and instructions'))
+    if (changed.length) diff.append(node('p', changed.map(key => pretty[key] || key).join(' · ')))
+    if (changed.includes('mods')) diff.append(node('p', added || removed ? 'Mods added ' + added + '  ·  Mods removed ' + removed : 'Mod order changed','weak'))
+  }
+  const filled = opened.length > 0
+  get('reports').hidden = !filled
+  document.body.classList.toggle('has-file', filled)
+  get('open').lastChild.textContent = two ? 'Replace B' : filled ? 'Compare a file' : 'Open Stack'
+  get('paste').textContent = two ? 'Paste instead of B' : 'Paste JSON or link'
+  document.querySelector('h1').textContent = two ? 'Two Stacks.' : filled ? 'One Stack.' : 'Look inside.'
+  get('examples').querySelector('h2').textContent = two ? 'Replace B with an example' : filled ? 'Compare with an example' : 'Try an example'
+  if (filled) get('examples').before(get('reports'))
+}
+
+function closeEditor() {
+  get('entry').value = ''
+  get('editor').hidden = true
+  get('error').hidden = true
+  get('error').textContent = ''
+}
+
+async function inspect(value) {
+  const request = ++operation
+  try {
+    if (value instanceof File) {
+      if (value.size > fileLimit) throw new Error('Choose a file up to 60,000 bytes.')
+      value = decodeUTF8(new Uint8Array(await value.arrayBuffer()))
+    }
+    const report = await readStack(value)
+    if (operation !== request) return
+    opened = [...opened.slice(0,1), report]
+    closeEditor()
+    draw()
+    get('heading').focus({preventScroll:true})
+    get('heading').scrollIntoView({block:'start'})
+  } catch (err) {
+    if (operation !== request) return
+    get('error').textContent = err instanceof DOMException ? 'Unable to read this file or link.' : err.message
+    get('error').hidden = false
+    get('error').scrollIntoView({block:'nearest'})
+  }
+}
+
+get('open').onclick = () => get('file').click()
+get('file').onchange = event => {
+  const file = event.target.files[0]
+  event.target.value = ''
+  if (file) inspect(file)
+}
+get('paste').onclick = () => {
+  get('editor').hidden = false
+  get('entry').focus()
+}
+get('cancel').onclick = () => {
+  operation++
+  closeEditor()
+  get('paste').focus()
+}
+get('read').onclick = () => inspect(get('entry').value)
+get('clear').onclick = () => {
+  operation++
+  opened = []
+  closeEditor()
+  draw()
+  get('open').focus()
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !get('editor').hidden) get('cancel').click()
+})
+for (const example of examples) {
+  const { name, base, mods: choices, limit } = JSON.parse(example)
+  const option = node('button', null, 'card')
+  option.dataset.model = base.id
+  const arrow = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  const path = document.createElementNS(arrow.namespaceURI, 'path')
+  arrow.setAttribute('class','go')
+  arrow.setAttribute('viewBox','0 0 24 24')
+  arrow.setAttribute('aria-hidden','true')
+  path.setAttribute('d','M6 18 18 6M6 6h12v12')
+  arrow.append(path)
+  option.append(arrow, node('span',null,'orb'), node('strong',name),
+    node('span',base.id + ' · ' + choices.length + ' Mods · ' + limit.toLocaleString('en-US') + ' tokens'))
+  option.onclick = () => inspect(example)
+  get('cards').append(option)
+}
+
+})()</script>
+</body>
+</html>

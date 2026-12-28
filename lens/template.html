@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__JS__'; style-src 'sha256-__CSS__'; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lens · LATENT Stacks</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header><div class="identity">__WORDMARK__<span>Lens</span></div>
+<div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>On this device</div>
+</header>
+<main>
+<section class="intro">
+<div><p class="kicker">Stack inspector</p><h1>Look inside.</h1>
+<p>See which model, instructions and settings a Stack uses. Compare two before you choose.</p>
+<div class="actions"><button class="primary" id="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19V6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v1M2 19l3-8h17l-3 8a2 2 0 0 1-2 1H4q-2 0-2-1Z"/></svg>Open Stack</button>
+<button id="paste">Paste JSON or link</button>
+<input id="file" type="file" accept="application/json,.json" hidden></div>
+</div>
+<div class="art" aria-hidden="true">__ART__</div>
+</section>
+<div id="editor" hidden>
+  <label for="entry">Paste a Stack file or share link</label>
+  <textarea id="entry" maxlength="60001" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" rows="4"></textarea>
+  <div class="actions"><button class="primary" id="read">Inspect</button><button id="cancel">Cancel</button></div>
+</div>
+<div class="warning" role="alert" id="error" hidden></div>
+<section id="examples"><div class="section-label"><h2>Try an example</h2><span>Included in Lens</span></div>
+<div id="cards"></div></section>
+<section id="reports" hidden>
+<div class="section-label"><h2 id="heading" tabindex="-1">Inspection</h2><button class="small" id="clear">Clear all</button></div>
+<div id="changes" hidden></div><div id="columns"></div>
+</section>
+<footer>Lens reads the file in this tab. It does not run a model, follow links or upload your data. Check instructions before using them in a chat.</footer>
+</main>
+<script>__SCRIPT__</script>
+</body>
+</html>
