@@ -78,5 +78,7 @@ console.log(compareStacks(first, second))
 
 See [the format guide](docs/format.md) for the field limits and [the tests](test/reader.test.mjs) for edge cases. If you report a problem, use a small invented example. Keep personal exports, share links and model files private.
 
+For help importing or building a Stack, email [hello@openlatent.net](mailto:hello@openlatent.net). Describe the step that failed using an invented example.
+
 [**LATΞNT**](https://openlatent.net/)　·　[Stack workspace](https://openlatent.net/app/#stacks)　·　[Docs](https://openlatent.net/app/#docs)　·　[Updates](https://github.com/OpenLatentLab/latent/blob/main/CHANGELOG.md)　·　[Report privately](SECURITY.md)
 

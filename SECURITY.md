@@ -6,3 +6,6 @@ Please send the smallest example needed to reproduce the issue. Start with a cop
 
 Keep personal Stack files, private links, notes, recovery keys and credentials out of your report. Please avoid posting security details in public issues or pull requests.
 
+## General help
+
+For questions about Stacks or Lens, email [hello@openlatent.net](mailto:hello@openlatent.net). Keep vulnerability details in the private reporting forms above.
